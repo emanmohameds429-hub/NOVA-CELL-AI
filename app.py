@@ -1,3 +1,4 @@
+
 import streamlit as st
 import pandas as pd
 import joblib
@@ -20,7 +21,6 @@ st.write(
 st.caption("Student Project | Educational AI Application")
 
 scaler = model.named_steps["standardscaler"]
-
 feature_names = scaler.feature_names_in_
 default_values = scaler.mean_
 
@@ -30,13 +30,10 @@ st.header("Cell Measurements")
 input_data = {}
 
 with st.form("prediction_form"):
-
     columns = st.columns(2)
 
     for i, feature in enumerate(feature_names):
-
         with columns[i % 2]:
-
             input_data[feature] = st.number_input(
                 feature,
                 min_value=0.0,
@@ -47,7 +44,6 @@ with st.form("prediction_form"):
     predict_button = st.form_submit_button("Predict")
 
 if predict_button:
-
     input_df = pd.DataFrame(
         [input_data],
         columns=feature_names
@@ -87,6 +83,20 @@ if predict_button:
 
     st.bar_chart(
         probability_data.set_index("Class")
+    )
+
+    st.subheader("Model Comparison")
+
+    comparison_data = pd.DataFrame({
+        "Model": ["Decision Tree", "Logistic Regression"],
+        "Accuracy": ["92.98%", "96.49%"]
+    })
+
+    st.dataframe(comparison_data, hide_index=True)
+
+    st.caption(
+        "Logistic Regression achieved the highest accuracy "
+        "on the selected test set."
     )
 
     st.info(
